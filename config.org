@@ -479,7 +479,6 @@ there's no active region."
 (use-package magit
   :bind (("C-x g" . magit-status))
   :config
-  (setq magit-git-executable "/Users/ando/.nix-profile/bin/git") ; Use nix-provided git
   (setq magit-save-repository-buffers nil)       ; Don't auto-save buffers on magit operations
   (setq magit-list-refs-sortby "-committerdate")) ; Most recently committed branches first
 (use-package forge
@@ -770,18 +769,12 @@ there's no active region."
 (setq go-ts-mode-indent-offset 4)
 #+end_src
 
-** Nix
-
-#+begin_src emacs-lisp
-(use-package nix-mode
-  :mode "\\.nix\\'")
-#+end_src
-
 ** Markdown Preview (mdr in the browser)
 
 [[https://github.com/Andsbf/mdr-preview][mdr-preview]] renders the buffer with mdr and keeps it live in the browser.
-Needs an mdr with =--export html --allow-connect= (CleverCloud/mdr#79); until a
-release has it, from the fork: =nix profile add --no-write-lock-file github:Andsbf/mdr=.
+Needs an mdr with =--export html --allow-connect= (CleverCloud/mdr#79); with none
+on =exec-path=, turning the mode on offers to download a pinned build from the fork
+(or run =M-x mdr-preview-install-mdr=).
 
 #+begin_src emacs-lisp
 (use-package mdr-preview

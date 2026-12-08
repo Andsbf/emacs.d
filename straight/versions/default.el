@@ -42,7 +42,6 @@
  ("moody" . "c733279a3912024c82c85c6d1f734008c00942cc")
  ("nerd-icons-completion" . "45b585d972192a3eaeb239e15e55de7f46f8920a")
  ("nerd-icons.el" . "d33d12f5dcb6bf2fb23c3f75df5de85beb4afd95")
- ("nix-mode" . "719feb7868fb567ecfe5578f6119892c771ac5e5")
  ("nongnu-elpa" . "9a138bb309154f4595bd11b6e12cd2d56d99dc49")
  ("orderless" . "90d0dec8e566d6d35185a5d8bc57e2c58755352c")
  ("org" . "b6f41528461c0f4fc5ca5caf143e5716ab2992d1")

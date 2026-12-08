@@ -1,6 +1,6 @@
 # AGENT.md
 
-Personal Emacs configuration (macOS, Emacs and git from `~/.nix-profile`).
+Personal Emacs configuration (macOS; Emacs and git found on the login-shell `PATH`).
 Read this before making changes.
 
 ## Version control: this repo uses jj, not git
