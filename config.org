@@ -12,6 +12,22 @@
 ;; Use-package verbose mode for debugging
 (setq use-package-verbose t)
 
+;; Native compilation: pin the macOS deployment target. libgccjit's Darwin
+;; driver derives -mmacosx-version-min from the kernel major version minus 9,
+;; which stopped matching when macOS jumped from 15 to 26; on Darwin 27 it
+;; passes "18.0", clang rejects it, and every native compile (trampolines
+;; included) fails with "error invoking gcc driver". 11.0 is the target the
+;; emacs-app cask's bundled libgccjit is built for (lib-arm64-11). Must run
+;; before auto-compile, the first package that triggers a native compile.
+;; Drop this once the cask ships a libgccjit that knows macOS 26+.
+(when (and (eq system-type 'darwin)
+           (native-comp-available-p))
+  (require 'comp)
+  (unless (seq-some (lambda (opt) (string-prefix-p "-mmacosx-version-min=" opt))
+                    native-comp-driver-options)
+    (setq native-comp-driver-options
+          (append native-comp-driver-options '("-mmacosx-version-min=11.0")))))
+
 ;; Auto-compile packages
 (use-package auto-compile
   :config (auto-compile-on-load-mode))
